@@ -1,4 +1,6 @@
-﻿using BepInEx;
+﻿using System.IO;
+using System.Reflection;
+using BepInEx;
 using PluginConfig.API;
 using PluginConfig.API.Fields;
 using UnityEngine;
@@ -25,6 +27,9 @@ public class VariantCustomizer : BaseUnityPlugin {
     private BoolField? modEnabled;
 
     private void Awake() {
+        string modFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
+        config.SetIconWithURL($"file://{Path.Combine(modFolder, "icon.png")}");
+
         modEnabled = new BoolField(config.rootPanel, "Enabled", "enabled", true);
 
         allowNotUnlocked = new BoolField(
