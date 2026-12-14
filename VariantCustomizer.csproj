@@ -17,6 +17,9 @@
         <Reference Include="Assembly-CSharp">
             <HintPath>C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\Assembly-CSharp.dll</HintPath>
         </Reference>
+        <Reference Include="Unity.Addressables">
+            <HintPath>C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\Unity.Addressables.dll</HintPath>
+        </Reference>
         <Reference Include="PluginConfigurator">
             <HintPath>Libs\PluginConfigurator.dll</HintPath>
         </Reference>

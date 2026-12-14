@@ -3,28 +3,27 @@
 namespace VariantCustomizer;
 
 public class Gun {
-    private readonly GunConfiguration? alternateGun;
+    internal readonly string Name;
+    private readonly GunConfiguration? altGun;
 
     private readonly GunConfiguration mainGun = new();
-    private readonly string name;
     private readonly int weaponNumber;
     private ConfigPanel? alternateGunPanel;
 
     private ConfigPanel? mainGunPanel;
 
-    public Gun(string name, bool hasVariant, int weaponNumber) {
-        this.name = name;
+    public Gun(string name, int weaponNumber, bool hasAlt) {
+        Name = name;
         this.weaponNumber = weaponNumber;
-
-        alternateGun = hasVariant ? new GunConfiguration() : null;
+        altGun = hasAlt ? new GunConfiguration() : null;
     }
 
     internal bool UseCustomColors(bool visibleWithoutUnlock) {
         return visibleWithoutUnlock || GunColorController.Instance!.hasUnlockedColors[weaponNumber - 1];
     }
 
-    public VariantConfiguration GetVariantConfig(int variantIndex, bool alternate) {
-        return (alternate ? alternateGun! : mainGun).GetVariantConfig(variantIndex);
+    public VariantConfiguration GetVariantConfig(int id, bool alternate) {
+        return (alternate ? altGun! : mainGun).GetVariantConfig(id);
     }
 
     public GunColorPreset GetNormalColor(bool altVersion) {
@@ -35,12 +34,12 @@ public class Gun {
     }
 
     public void Subpanel(ConfigPanel parentPanel) {
-        mainGunPanel = new ConfigPanel(parentPanel, name, name);
+        mainGunPanel = new ConfigPanel(parentPanel, Name, Name);
         mainGun.Subpanel(mainGunPanel);
 
-        if (alternateGun == null) return;
-        alternateGunPanel = new ConfigPanel(parentPanel, $"{name} (Alternate)", $"{name}.alt");
-        alternateGun.Subpanel(alternateGunPanel);
+        if (altGun == null) return;
+        alternateGunPanel = new ConfigPanel(parentPanel, $"{Name} (Alternate)", $"{Name}.alt");
+        altGun.Subpanel(alternateGunPanel);
     }
 
     public void UpdateVisibility(bool visibleWithoutUnlock) {

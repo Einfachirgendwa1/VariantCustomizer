@@ -1,9 +1,13 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Reflection;
 using BepInEx;
 using PluginConfig.API;
 using PluginConfig.API.Fields;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace VariantCustomizer;
 
@@ -22,6 +26,7 @@ public class VariantCustomizer : BaseUnityPlugin {
 
     private BoolField? allowNotUnlocked;
     private GameObject? currentWeaponCache;
+    private Dictionary<Gun, List<GunId>>? gunIds;
 
     private Gun[] guns = { };
     private BoolField? modEnabled;
@@ -40,11 +45,11 @@ public class VariantCustomizer : BaseUnityPlugin {
         );
 
         guns = new[] {
-            new Gun("Revolver", true, 1),
-            new Gun("Shotgun", true, 2),
-            new Gun("Nailgun", true, 3),
-            new Gun("Railgun", false, 4),
-            new Gun("Rocket Launcher", false, 5)
+            new Gun("Revolver", 1, true),
+            new Gun("Shotgun", 2, true),
+            new Gun("Nailgun", 3, true),
+            new Gun("Railgun", 4, false),
+            new Gun("Rocket Launcher", 5, false)
         };
 
         foreach (Gun gun in guns) {
@@ -60,8 +65,13 @@ public class VariantCustomizer : BaseUnityPlugin {
         };
     }
 
+
     private void Update() {
         if (GunControl.Instance is not { } gunControl) return;
+        if (gunIds == null) {
+            gunIds = GetGunIds();
+            return;
+        }
 
         GameObject currentWeapon = gunControl.currentWeapon;
         if (!currentWeapon || currentWeapon == currentWeaponCache && !Dirty) return;
@@ -74,7 +84,12 @@ public class VariantCustomizer : BaseUnityPlugin {
         Gun gun = guns[gunControl.currentSlotIndex - 1];
         bool useCustomColors = gun.UseCustomColors(allowNotUnlocked!.value) && modEnabled!.value;
 
-        VariantConfiguration variantConfig = gun.GetVariantConfig(gunControl.currentVariationIndex, alternate);
+        if (CurrentVariantIndex(gun, gunControl.currentWeapon) is not { } idx) {
+            Debug.LogError($"Unknown Weapon: {gunControl.currentWeapon.name}");
+            return;
+        }
+
+        VariantConfiguration variantConfig = gun.GetVariantConfig(idx, alternate);
         Renderer[] renderers = currentWeapon.GetComponentsInChildren<Renderer>();
 
         foreach (Renderer renderer in renderers) {
@@ -87,5 +102,46 @@ public class VariantCustomizer : BaseUnityPlugin {
             block.SetColor(CustomColor3, colors.color3);
             renderer.SetPropertyBlock(block);
         }
+    }
+
+    private Dictionary<Gun, List<GunId>> GetGunIds() {
+        Dictionary<Gun, List<GunId>> result = guns.ToDictionary(gun => gun, _ => new List<GunId>());
+
+        FieldInfo[] fields = typeof(GunSetter).GetFields(BindingFlags.Public | BindingFlags.Instance);
+        foreach (FieldInfo field in fields) {
+            if (field.FieldType != typeof(AssetReference[])) continue;
+            if ((AssetReference[])field.GetValue(GunSetter.Instance) is not { } references) continue;
+
+            foreach (AssetReference asset in references) {
+                if (AssetHelper.LoadPrefab(asset) is not { } prefab) continue;
+
+                foreach (Gun gun in guns) {
+                    if (!prefab.name.StartsWith(gun.Name)) continue;
+                    result[gun].Add(new GunId(prefab.name));
+                    break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private int? CurrentVariantIndex(Gun gun, GameObject currentGun) {
+        if (currentGun == null) throw new Exception("hi");
+        if (gunIds == null) throw new Exception("b");
+        if (currentGun.name == null) throw new Exception("c");
+
+        if (gunIds[gun] == null) throw new Exception("e");
+        for (int i = 0; i < gunIds![gun].Count; i++) {
+            GunId thisGun = gunIds[gun][i];
+            if (thisGun == null) throw new Exception("d");
+            if (currentGun.name.Contains(thisGun.Name)) return i;
+        }
+
+        return null;
+    }
+
+    private record GunId(string Name) {
+        internal readonly string Name = Name;
     }
 }
