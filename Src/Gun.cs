@@ -38,10 +38,9 @@ public class Gun {
         mainGunPanel = new ConfigPanel(parentPanel, name, name);
         mainGun.Subpanel(mainGunPanel);
 
-        if (alternateGun != null) {
-            alternateGunPanel = new ConfigPanel(parentPanel, $"{name} (Alternate)", $"{name}.alt");
-            alternateGun.Subpanel(alternateGunPanel);
-        }
+        if (alternateGun == null) return;
+        alternateGunPanel = new ConfigPanel(parentPanel, $"{name} (Alternate)", $"{name}.alt");
+        alternateGun.Subpanel(alternateGunPanel);
     }
 
     public void UpdateVisibility(bool visibleWithoutUnlock) {

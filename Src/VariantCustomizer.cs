@@ -59,12 +59,12 @@ public class VariantCustomizer : BaseUnityPlugin {
         if (GunControl.Instance is not { } gunControl) return;
 
         GameObject currentWeapon = gunControl.currentWeapon;
-        if (currentWeapon == null || currentWeapon == currentWeaponCache && !Dirty) return;
+        if (!currentWeapon || currentWeapon == currentWeaponCache && !Dirty) return;
         currentWeaponCache = currentWeapon;
         Dirty = false;
 
         GunColorGetter colorGetter = currentWeapon.GetComponentInChildren<GunColorGetter>();
-        bool alternate = colorGetter != null && colorGetter.altVersion;
+        bool alternate = colorGetter && colorGetter.altVersion;
 
         Gun gun = guns[gunControl.currentSlotIndex - 1];
         bool useCustomColors = gun.UseCustomColors(allowNotUnlocked!.value) && modEnabled!.value;
