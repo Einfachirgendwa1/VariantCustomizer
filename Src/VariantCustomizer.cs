@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace VariantCustomizer;
 
-[BepInPlugin(PluginGuid, "VariantCustomizer", "1.1.0")]
+[BepInPlugin(PluginGuid, "VariantCustomizer", "1.2.0")]
 public class VariantCustomizer : BaseUnityPlugin {
     private const string PluginName = "Variant Customizer";
     private const string PluginGuid = "com.einfachirgendwa1.variantCustomizer";
