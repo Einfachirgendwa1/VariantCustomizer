@@ -3,24 +3,24 @@
 namespace VariantCustomizer;
 
 public class Gun {
-    private readonly string name;
-    private readonly int weaponNumber;
-
-    private readonly GunConfiguration mainGun = new();
     private readonly GunConfiguration? alternateGun;
 
-    private ConfigPanel? mainGunPanel;
+    private readonly GunConfiguration mainGun = new();
+    private readonly string name;
+    private readonly int weaponNumber;
     private ConfigPanel? alternateGunPanel;
 
-    internal bool UseCustomColors(bool visibleWithoutUnlock) {
-        return visibleWithoutUnlock || GunColorController.Instance.hasUnlockedColors[weaponNumber - 1];
-    }
+    private ConfigPanel? mainGunPanel;
 
     public Gun(string name, bool hasVariant, int weaponNumber) {
         this.name = name;
         this.weaponNumber = weaponNumber;
 
         alternateGun = hasVariant ? new GunConfiguration() : null;
+    }
+
+    internal bool UseCustomColors(bool visibleWithoutUnlock) {
+        return visibleWithoutUnlock || GunColorController.Instance!.hasUnlockedColors[weaponNumber - 1];
     }
 
     public VariantConfiguration GetVariantConfig(int variantIndex, bool alternate) {

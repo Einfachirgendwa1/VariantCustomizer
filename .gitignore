@@ -5,3 +5,6 @@ riderModule.iml
 /_ReSharper.Caches/
 __pycache__/
 Libs/Assembly-CSharp.dll
+.idea
+/BuildResult/VariantCustomizer/VariantCustomizer.dll
+/Folder.DotSettings.user

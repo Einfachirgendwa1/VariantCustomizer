@@ -1,23 +1,22 @@
 ﻿using BepInEx;
-using Common;
 using PluginConfig.API;
 using PluginConfig.API.Fields;
 using UnityEngine;
 
 namespace VariantCustomizer;
 
-[BepInPlugin("com.einfachirgendwa1.variantCustomizer", "VariantCustomizer", "1.1.0")]
+[BepInPlugin(PluginGuid, "VariantCustomizer", "1.1.0")]
 public class VariantCustomizer : BaseUnityPlugin {
+    private const string PluginName = "Variant Customizer";
+    private const string PluginGuid = "com.einfachirgendwa1.variantCustomizer";
+
     private static readonly int CustomColor1 = Shader.PropertyToID("_CustomColor1");
     private static readonly int CustomColor2 = Shader.PropertyToID("_CustomColor2");
     private static readonly int CustomColor3 = Shader.PropertyToID("_CustomColor3");
 
     internal static bool Dirty;
 
-    private readonly PluginConfigurator config = Statics.InitPluginConfig(
-        "Variant Customizer",
-        "com.einfachirgendwa1.variantCustomizer"
-    );
+    private readonly PluginConfigurator config = PluginConfigurator.Create(PluginName, PluginGuid);
 
     private BoolField? allowNotUnlocked;
     private GameObject? currentWeaponCache;
@@ -57,11 +56,10 @@ public class VariantCustomizer : BaseUnityPlugin {
     }
 
     private void Update() {
-        GunControl gunControl = GunControl.Instance;
-        if (gunControl == null) return;
+        if (GunControl.Instance is not { } gunControl) return;
 
         GameObject currentWeapon = gunControl.currentWeapon;
-        if (currentWeapon == null || (currentWeapon == currentWeaponCache && !Dirty)) return;
+        if (currentWeapon == null || currentWeapon == currentWeaponCache && !Dirty) return;
         currentWeaponCache = currentWeapon;
         Dirty = false;
 
