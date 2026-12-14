@@ -70,9 +70,9 @@ public class VariantCustomizer : BaseUnityPlugin {
         bool useCustomColors = gun.UseCustomColors(allowNotUnlocked!.value) && modEnabled!.value;
 
         VariantConfiguration variantConfig = gun.GetVariantConfig(gunControl.currentVariationIndex, alternate);
-        SkinnedMeshRenderer[] renderers = currentWeapon.GetComponentsInChildren<SkinnedMeshRenderer>();
+        Renderer[] renderers = currentWeapon.GetComponentsInChildren<Renderer>();
 
-        foreach (SkinnedMeshRenderer renderer in renderers) {
+        foreach (Renderer renderer in renderers) {
             GunColorPreset colors = useCustomColors ? variantConfig.GetColorPreset() : gun.GetNormalColor(alternate);
 
             MaterialPropertyBlock block = new();
