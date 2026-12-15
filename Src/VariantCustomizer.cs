@@ -13,7 +13,7 @@ public class VariantCustomizer : BaseUnityPlugin {
 
     private static readonly PluginConfigurator Configurator = PluginConfigurator.Create(PluginName, PluginGuid);
 
-    internal static readonly BoolField ModEnabled = new(Configurator.rootPanel, "Enabled", "enabled", true);
+    private static readonly BoolField ModEnabled = new(Configurator.rootPanel, "Enabled", "enabled", true);
 
     internal static readonly BoolField AllowNotUnlocked = new(
         Configurator.rootPanel,
