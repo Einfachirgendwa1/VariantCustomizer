@@ -6,7 +6,7 @@ using PluginConfig.API.Fields;
 
 namespace VariantCustomizer;
 
-[BepInPlugin(PluginGuid, "VariantCustomizer", "1.2.0")]
+[BepInPlugin(PluginGuid, "VariantCustomizer", "1.3.0")]
 public class VariantCustomizer : BaseUnityPlugin {
     private const string PluginName = "Variant Customizer";
     internal const string PluginGuid = "com.einfachirgendwa1.variantCustomizer";

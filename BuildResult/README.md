@@ -1,6 +1,6 @@
 ## Variant Customizer
 
-- Version 1.2.0
+- Version 1.3.0
 - Allows you to change colors according to weapon variation.
 - Created by Einfachirgendwa1 and licensed under MIT
 
