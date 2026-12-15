@@ -1,10 +1,13 @@
 ## Variant Customizer
-Allows you to change colors according to weapon variation.
+Allows you to change colors for weapon variations.
 
 ### How to use
 
 After installing, you can change the weapon colors in the plugins configuration.
 Just navigate to Options > Plugin Config > Variant Customizer and select the weapon and variant.
+
+## Installation
+From Thunderstore: https://thunderstore.io/c/ultrakill/p/einfachirgendwa1/VariantCustomizer/
 
 ### Compilation from source (not recommended for regular users)
 
