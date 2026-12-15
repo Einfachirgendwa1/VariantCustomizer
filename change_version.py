@@ -41,7 +41,8 @@ if dont_quit.lower().strip() != "y":
 
 os.system("git add .")
 os.system("git commit")
-os.system(f"git tag -a {new_version}")
+os.system(f"git tag -a v{new_version}")
 os.system(f"git push")
+os.system(f"git push --tags")
 os.system("python build_zip.py")
 print("Done.")
