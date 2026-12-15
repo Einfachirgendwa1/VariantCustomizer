@@ -16,14 +16,7 @@ public class VariantConfiguration(ConfigPanel parentPanel) {
 
         field.onValueChange += e => {
             field.value = e.value;
-
-            if (GunColorController.Instance is not { } colorController) return;
-            if (GunControl.Instance is not { } gc) return;
-
-            colorController.UpdateGunColors();
-            foreach (GunColorGetter getter in gc.currentWeapon.GetComponentsInChildren<GunColorGetter>()) {
-                getter.UpdateColor();
-            }
+            Patcher.ReloadColors();
         };
 
         return field;

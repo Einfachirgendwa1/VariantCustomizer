@@ -39,17 +39,19 @@ internal static class Patcher {
         }
 
         isActive = newActive;
+        ReloadColors();
     }
 
-    // ReSharper disable once InconsistentNaming
-    private static FieldInfo GetField(
-        string name,
-        BindingFlags bindingFlags = BindingFlags.NonPublic | BindingFlags.Instance
-    ) =>
-        typeof(GunColorGetter).GetField(name, bindingFlags) ??
-        throw new Exception($"Couldn't reflect on GunColorGetter.{name}");
+    internal static void ReloadColors() {
+        if (GunColorController.Instance is not { } colorController) return;
+        if (GunControl.Instance is not { } gc) return;
 
-    private static T GetValue<T>(GunColorGetter self, FieldInfo info) => (T)info.GetValue(self);
+        colorController.UpdateGunColors();
+        foreach (GunColorGetter getter in gc.currentWeapon.GetComponentsInChildren<GunColorGetter>()) {
+            getter.UpdateColor();
+        }
+    }
+
 
     // ReSharper disable once InconsistentNaming
     private static void Patch(GunColorGetter __instance) {
@@ -70,8 +72,8 @@ internal static class Patcher {
         FieldInfo customColorsInfo = GetField("customColors");
         FieldInfo currentColorsInfo = GetField("currentColors");
 
-        Renderer rend = GetValue<Renderer>(__instance, rendInfo);
-        MaterialPropertyBlock customColors = GetValue<MaterialPropertyBlock>(__instance, customColorsInfo);
+        Renderer rend = (Renderer)rendInfo.GetValue(__instance);
+        MaterialPropertyBlock customColors = (MaterialPropertyBlock)customColorsInfo.GetValue(__instance);
 
         rend.materials = __instance.coloredMaterials;
         rend.GetPropertyBlock(customColors);
@@ -90,4 +92,12 @@ internal static class Patcher {
 
         return null;
     }
+
+    // ReSharper disable once InconsistentNaming
+    private static FieldInfo GetField(
+        string name,
+        BindingFlags bindingFlags = BindingFlags.NonPublic | BindingFlags.Instance
+    ) =>
+        typeof(GunColorGetter).GetField(name, bindingFlags) ??
+        throw new Exception($"Couldn't reflect on GunColorGetter.{name}");
 }
