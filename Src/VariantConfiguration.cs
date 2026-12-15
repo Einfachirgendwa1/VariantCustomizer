@@ -13,8 +13,9 @@ public class VariantConfiguration {
         return new GunColorPreset(color1!.value, color2!.value, color3!.value);
     }
 
-    private static void MarkDirty(ColorField.ColorValueChangeEvent _) {
-        VariantCustomizer.Dirty = true;
+    private static void ReloadColors(ColorField.ColorValueChangeEvent _) {
+        if (GunColorController.Instance is not { } colorController) return;
+        colorController.UpdateGunColors();
     }
 
     internal void Subpanel(ConfigPanel parentPanel) {
@@ -22,8 +23,8 @@ public class VariantConfiguration {
         color2 = new ColorField(parentPanel, "Color 2", parentPanel.guid + ".color2", Color.white);
         color3 = new ColorField(parentPanel, "Color 3", parentPanel.guid + ".color3", Color.white);
 
-        color1.onValueChange += MarkDirty;
-        color2.onValueChange += MarkDirty;
-        color3.onValueChange += MarkDirty;
+        color1.onValueChange += ReloadColors;
+        color2.onValueChange += ReloadColors;
+        color3.onValueChange += ReloadColors;
     }
 }
