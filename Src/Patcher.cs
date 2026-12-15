@@ -23,9 +23,9 @@ internal static class Patcher {
     private static readonly int CustomColor3 = Shader.PropertyToID("_CustomColor3");
 
 
-    private static readonly string[] Variants0 = { "Pierce", "Grenade", "Magnet", "Electric", "Freeze" };
-    private static readonly string[] Variants1 = { "Ricochet", "Pump", "Overheat", "Harpoon", "Cannonball" };
-    private static readonly string[] Variants2 = { "Twirl", "Saw", "Zapper", "Malicious", "Napalm" };
+    private static readonly string[] Variants0 = ["Pierce", "Grenade", "Magnet", "Electric", "Freeze"];
+    private static readonly string[] Variants1 = ["Ricochet", "Pump", "Overheat", "Harpoon", "Cannonball"];
+    private static readonly string[] Variants2 = ["Twirl", "Saw", "Zapper", "Malicious", "Napalm"];
 
     private static bool isActive;
     private static readonly Harmony Harmony = new(PluginGuid);
@@ -33,11 +33,9 @@ internal static class Patcher {
     internal static void SetActive(bool newActive) {
         if (isActive == newActive) return;
 
-        if (newActive) {
-            Harmony.Patch(UpdateColorMethod, postfix: UpdateColorPostfix);
-        }
-        else {
-            Harmony.Unpatch(UpdateColorMethod, HarmonyPatchType.Postfix, Harmony.Id);
+        switch (newActive) {
+            case true: Harmony.Patch(UpdateColorMethod, postfix: UpdateColorPostfix); break;
+            case false: Harmony.Unpatch(UpdateColorMethod, HarmonyPatchType.Postfix, Harmony.Id); break;
         }
 
         isActive = newActive;
@@ -47,14 +45,11 @@ internal static class Patcher {
     private static FieldInfo GetField(
         string name,
         BindingFlags bindingFlags = BindingFlags.NonPublic | BindingFlags.Instance
-    ) {
-        return typeof(GunColorGetter).GetField(name, bindingFlags) ??
-               throw new Exception($"Couldn't reflect on GunColorGetter.{name}");
-    }
+    ) =>
+        typeof(GunColorGetter).GetField(name, bindingFlags) ??
+        throw new Exception($"Couldn't reflect on GunColorGetter.{name}");
 
-    private static T GetValue<T>(GunColorGetter self, FieldInfo info) {
-        return (T)info.GetValue(self);
-    }
+    private static T GetValue<T>(GunColorGetter self, FieldInfo info) => (T)info.GetValue(self);
 
     // ReSharper disable once InconsistentNaming
     private static void Patch(GunColorGetter __instance) {

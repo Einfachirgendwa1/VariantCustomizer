@@ -3,51 +3,42 @@
 namespace VariantCustomizer;
 
 public class Gun {
-    internal readonly string Name;
-    internal readonly int WeaponNumber;
     private readonly GunConfiguration? altGun;
+    private readonly ConfigPanel? altGunPanel;
+    private readonly GunConfiguration mainGun;
+    private readonly ConfigPanel mainGunPanel;
 
-    private readonly GunConfiguration mainGun = new();
-    private ConfigPanel? alternateGunPanel;
+    private readonly int weaponNumber;
 
-    private ConfigPanel? mainGunPanel;
+    public Gun(ConfigPanel parentPanel, int weaponNumber, string name) {
+        this.weaponNumber = weaponNumber;
 
-    public Gun(string name, int weaponNumber, bool hasAlt) {
-        Name = name;
-        WeaponNumber = weaponNumber;
-        altGun = hasAlt ? new GunConfiguration() : null;
+        mainGunPanel = new ConfigPanel(parentPanel, name, name);
+        mainGun = new GunConfiguration(mainGunPanel);
     }
 
-    internal bool UseCustomColors(bool visibleWithoutUnlock) {
-        return visibleWithoutUnlock || GunColorController.Instance!.hasUnlockedColors[WeaponNumber];
+    public Gun(ConfigPanel parentPanel, int weaponNumber, string name, string altName) : this(
+        parentPanel,
+        weaponNumber,
+        name
+    ) {
+        altGunPanel = new ConfigPanel(parentPanel, altName, $"{name}.alt");
+        altGun = new GunConfiguration(altGunPanel);
     }
 
-    public VariantConfiguration GetVariantConfig(int id, bool alternate) {
-        return (alternate ? altGun! : mainGun).GetVariantConfig(id);
-    }
 
-    public GunColorPreset GetNormalColor(bool altVersion) {
-        return altVersion switch {
-            false => GunColorController.Instance!.currentColors[WeaponNumber],
-            true  => GunColorController.Instance!.currentAltColors[WeaponNumber]
-        };
-    }
+    internal bool UseCustomColors(bool visibleWithoutUnlock) =>
+        visibleWithoutUnlock || GunColorController.Instance!.hasUnlockedColors[weaponNumber];
 
-    public void Subpanel(ConfigPanel parentPanel) {
-        mainGunPanel = new ConfigPanel(parentPanel, Name, Name);
-        mainGun.Subpanel(mainGunPanel);
-
-        if (altGun == null) return;
-        alternateGunPanel = new ConfigPanel(parentPanel, $"{Name} (Alternate)", $"{Name}.alt");
-        altGun.Subpanel(alternateGunPanel);
-    }
+    public VariantConfiguration GetVariantConfig(int id, bool alternate) =>
+        (alternate ? altGun! : mainGun).Variants[id];
 
     public void UpdateVisibility(bool visibleWithoutUnlock) {
         bool visible = UseCustomColors(visibleWithoutUnlock);
 
-        mainGunPanel!.hidden = !visible;
-        if (alternateGunPanel != null) {
-            alternateGunPanel.hidden = !visible;
+        mainGunPanel.hidden = !visible;
+        if (altGunPanel != null) {
+            altGunPanel.hidden = !visible;
         }
     }
 }

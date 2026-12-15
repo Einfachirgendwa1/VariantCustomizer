@@ -4,27 +4,28 @@ using UnityEngine;
 
 namespace VariantCustomizer;
 
-public class VariantConfiguration {
-    private ColorField? color1;
-    private ColorField? color2;
-    private ColorField? color3;
+public class VariantConfiguration(ConfigPanel parentPanel) {
+    private readonly ColorField color1 = Field(parentPanel, 1);
+    private readonly ColorField color2 = Field(parentPanel, 2);
+    private readonly ColorField color3 = Field(parentPanel, 3);
 
-    internal GunColorPreset GetColorPreset() {
-        return new GunColorPreset(color1!.value, color2!.value, color3!.value);
-    }
+    internal GunColorPreset GetColorPreset() => new(color1.value, color2.value, color3.value);
 
-    private static void ReloadColors(ColorField.ColorValueChangeEvent _) {
-        if (GunColorController.Instance is not { } colorController) return;
-        colorController.UpdateGunColors();
-    }
+    private static ColorField Field(ConfigPanel parentPanel, int i) {
+        ColorField field = new(parentPanel, $"Color {i}", $"{parentPanel.guid}.color{i}", Color.white);
 
-    internal void Subpanel(ConfigPanel parentPanel) {
-        color1 = new ColorField(parentPanel, "Color 1", parentPanel.guid + ".color1", Color.white);
-        color2 = new ColorField(parentPanel, "Color 2", parentPanel.guid + ".color2", Color.white);
-        color3 = new ColorField(parentPanel, "Color 3", parentPanel.guid + ".color3", Color.white);
+        field.onValueChange += e => {
+            field.value = e.value;
 
-        color1.onValueChange += ReloadColors;
-        color2.onValueChange += ReloadColors;
-        color3.onValueChange += ReloadColors;
+            if (GunColorController.Instance is not { } colorController) return;
+            if (GunControl.Instance is not { } gc) return;
+
+            colorController.UpdateGunColors();
+            foreach (GunColorGetter getter in gc.currentWeapon.GetComponentsInChildren<GunColorGetter>()) {
+                getter.UpdateColor();
+            }
+        };
+
+        return field;
     }
 }

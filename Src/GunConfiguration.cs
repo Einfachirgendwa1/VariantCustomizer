@@ -1,25 +1,15 @@
-﻿using System;
-using PluginConfig.API;
+﻿using PluginConfig.API;
 
 namespace VariantCustomizer;
 
-public class GunConfiguration {
-    private readonly VariantConfiguration blueVariant = new();
-    private readonly VariantConfiguration greenVariant = new();
-    private readonly VariantConfiguration redVariant = new();
+public class GunConfiguration(ConfigPanel parentPanel) {
+    internal readonly VariantConfiguration[] Variants = [
+        Variant(parentPanel, "Blue"),
+        Variant(parentPanel, "Green"),
+        Variant(parentPanel, "Red")
+    ];
 
-    internal VariantConfiguration GetVariantConfig(int variantIndex) {
-        return variantIndex switch {
-            0 => blueVariant,
-            1 => greenVariant,
-            2 => redVariant,
-            _ => throw new ArgumentOutOfRangeException()
-        };
-    }
-
-    public void Subpanel(ConfigPanel parentPanel) {
-        blueVariant.Subpanel(new ConfigPanel(parentPanel, "Blue Variant", parentPanel.guid + ".blue"));
-        greenVariant.Subpanel(new ConfigPanel(parentPanel, "Green Variant", parentPanel.guid + ".green"));
-        redVariant.Subpanel(new ConfigPanel(parentPanel, "Red Variant", parentPanel.guid + ".red"));
-    }
+    private static VariantConfiguration Variant(ConfigPanel parentPanel, string color) => new(
+        new ConfigPanel(parentPanel, $"{color} Variant", $"{parentPanel.guid}.{color.ToLower()}")
+    );
 }
