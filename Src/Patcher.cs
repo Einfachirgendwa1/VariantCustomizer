@@ -71,10 +71,7 @@ internal static class Patcher {
     }
 
     // ReSharper disable once InconsistentNaming
-    private static T GetField<T>(
-        object obj,
-        string name
-    ) =>
+    private static T GetField<T>(object obj, string name) =>
         (T)(typeof(GunColorGetter).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(obj) ??
             throw new Exception($"Couldn't reflect on GunColorGetter.{name}"));
 }
