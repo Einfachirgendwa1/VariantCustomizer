@@ -26,7 +26,6 @@ def build(src: str = ".", res: str | None = None):
     system(f"{src}\\pdb2mdb.exe {src}/obj/Debug/netstandard2.1/{project_name}.dll")
     
     copy(f"{src}/obj/Debug/netstandard2.1/{project_name}.dll", res)
-    copy(f"{src}/obj/Debug/netstandard2.1/{project_name}.dll.mdb", res)
 
 
 if __name__ == "__main__":
