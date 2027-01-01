@@ -4,6 +4,12 @@
         <TargetFramework>netstandard2.1</TargetFramework>
         <LangVersion>12</LangVersion>
         <Nullable>enable</Nullable>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>full</DebugType>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Managed>C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\</Managed>
     </PropertyGroup>
 
     <ItemGroup>
@@ -22,12 +28,24 @@
             <HintPath>Libs\PluginConfigurator.dll</HintPath>
             <Private>false</Private>
         </Reference>
+        <Reference Include="PluginConfiguratorComponents">
+            <HintPath>Libs\PluginConfiguratorComponents.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
         <Reference Include="Assembly-CSharp">
-            <HintPath>C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\Assembly-CSharp.dll</HintPath>
+            <HintPath>$(Managed)\Assembly-CSharp.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="Unity.Addressables">
-            <HintPath>C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\Unity.Addressables.dll</HintPath>
+            <HintPath>$(Managed)\Unity.Addressables.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+            <HintPath>$(Managed)\UnityEngine.UI.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+            <HintPath>$(Managed)\Unity.TextMeshPro.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>

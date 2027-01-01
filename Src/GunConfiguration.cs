@@ -9,6 +9,7 @@ public class GunConfiguration(ConfigPanel parentPanel) {
         Variant(parentPanel, "Red")
     ];
 
+
     private static VariantConfiguration Variant(ConfigPanel parentPanel, string color) => new(
         new ConfigPanel(parentPanel, $"{color} Variant", $"{parentPanel.guid}.{color.ToLower()}")
     );

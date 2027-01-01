@@ -7,5 +7,6 @@ __pycache__/
 Libs/Assembly-CSharp.dll
 .idea
 /BuildResult/VariantCustomizer/VariantCustomizer.dll
+/BuildResult/VariantCustomizer/VariantCustomizer.dll.mdb
 /Folder.DotSettings.user
 /VariantCustomizer.zip
