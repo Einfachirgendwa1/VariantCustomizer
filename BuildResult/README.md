@@ -1,4 +1,4 @@
-﻿## Variant Customizer
+## Variant Customizer
 
 Allows you to change colors for specific weapon variations.
 
