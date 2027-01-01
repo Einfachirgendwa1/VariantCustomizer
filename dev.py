@@ -21,6 +21,12 @@ def build(src: str = ".", res: str | None = None):
 
     print(f"Copying dlls")
     copy(f"{src}/obj/Debug/netstandard2.1/{project_name}.dll", res)
+    
+    print(f"Generating and copying debug info...")
+    system(f"{src}\\pdb2mdb.exe {src}/obj/Debug/netstandard2.1/{project_name}.dll")
+    
+    copy(f"{src}/obj/Debug/netstandard2.1/{project_name}.dll", res)
+    copy(f"{src}/obj/Debug/netstandard2.1/{project_name}.dll.mdb", res)
 
 
 if __name__ == "__main__":
