@@ -3,26 +3,13 @@ using PluginConfig.API;
 using PluginConfig.API.Fields;
 using PluginConfig.API.Functionals;
 using UnityEngine;
-using UnityEngine.UI;
-using VariantCustomizer.TransparentConfigMenu;
 
 namespace VariantCustomizer;
 
-public class VariantConfiguration {
-    private readonly GunColors color1;
-    private readonly GunColors color2;
-    private readonly GunColors color3;
-
-    private bool backgroundPatch;
-
-    public VariantConfiguration(ConfigPanel parentPanel) {
-        ButtonField button = new(parentPanel, "Toggle Menu Background", $"{parentPanel.guid}.toggleBackground");
-        button.onClick += ToggleBackground;
-
-        color1 = Field(parentPanel, 1);
-        color2 = Field(parentPanel, 2);
-        color3 = Field(parentPanel, 3);
-    }
+public class VariantConfiguration(ConfigPanel parentPanel) {
+    private readonly GunColors color1 = Field(parentPanel, 1);
+    private readonly GunColors color2 = Field(parentPanel, 2);
+    private readonly GunColors color3 = Field(parentPanel, 3);
 
     internal GunColorPreset GetColorPreset() => new(color1.Get(), color2.Get(), color3.Get());
 
@@ -51,8 +38,8 @@ public class VariantConfiguration {
     }
 
     private static GunColors Field(ConfigPanel parentPanel, int i) {
-        TransparentColorField rgb = new(parentPanel, $"Color {i}", $"{parentPanel.guid}.color{i}", Color.white);
-        TransparentFloatSliderField metal = new(
+        ColorField rgb = new(parentPanel, $"Color {i}", $"{parentPanel.guid}.color{i}", Color.white);
+        FloatSliderField metal = new(
             parentPanel,
             "Metal",
             $"{parentPanel.guid}.metal{i}",
@@ -92,24 +79,6 @@ public class VariantConfiguration {
         };
 
         return gunColors;
-    }
-
-    private void ToggleBackground() {
-        if (SettingsMenu.Components.SettingsMenu.Instance is not { } settingsMenu) return;
-        if (!settingsMenu.TryGetComponent(out Image image1)) return;
-        if (settingsMenu.transform.Find("Image")?.TryGetComponent(out Image image2) != true) return;
-
-        foreach (Image image in new[] { image1, image2 }) {
-            Color color = image.color;
-            color.a = backgroundPatch switch {
-                true  => 0.75f,
-                false => 0.25f
-            };
-
-            image.color = color;
-        }
-
-        backgroundPatch = !backgroundPatch;
     }
 
     private record GunColors(ColorField Rgb, FloatSliderField Metal) {
